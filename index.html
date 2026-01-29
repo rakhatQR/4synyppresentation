@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4-сынып: Презентацияға арналған ақпарат</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+        body {
+            font-family: 'Nunito', sans-serif; /* Балаларға оқуға ыңғайлы қаріп */
+            background-color: #f0fdf4; /* Light green background */
+        }
+        
+        .slide-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Interactive Element Styles */
+        .info-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4 bg-[url('https://img.freepik.com/free-vector/hand-drawn-education-pattern-background_23-2148058203.jpg?w=1380&t=st=1708500000~exp=1708500600~hmac=xyz')] bg-cover bg-center bg-no-repeat bg-fixed bg-opacity-10">
+    <div class="absolute inset-0 bg-white/80 backdrop-blur-sm z-[-1]"></div>
+
+    <!-- Main Container -->
+    <div class="w-full max-w-5xl slide-card overflow-hidden min-h-[600px] flex flex-col relative border-4 border-green-200">
+        
+        <!-- Header / Progress -->
+        <div class="h-4 bg-gray-100 w-full relative">
+            <div id="progress-bar" class="h-full bg-green-500 rounded-r-full transition-all duration-500 ease-out" style="width: 10%"></div>
+        </div>
+
+        <!-- Slide Content Area -->
+        <div id="slide-content" class="flex-grow p-8 md:p-12 flex flex-col justify-center animate-fadeIn relative">
+            <!-- Content inject here -->
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="bg-green-50 p-6 border-t-2 border-green-100 flex justify-between items-center rounded-b-2xl">
+            <button id="prev-btn" onclick="prevSlide()" class="flex items-center gap-2 px-6 py-3 rounded-full font-bold text-green-700 bg-white shadow-sm border border-green-200 hover:bg-green-100 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                <i data-lucide="arrow-left" class="w-6 h-6"></i> Артқа
+            </button>
+            
+            <div class="flex flex-col items-center">
+                <span id="slide-counter" class="text-green-800 font-extrabold text-xl">1 / 10</span>
+                <span class="text-xs text-green-600 font-medium">4-сынып | АКТ</span>
+            </div>
+
+            <button id="next-btn" onclick="nextSlide()" class="flex items-center gap-2 px-6 py-3 rounded-full font-bold text-white btn-primary shadow-lg transition transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+                Алға <i data-lucide="arrow-right" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </div>
+    
+    <div class="mt-6 text-gray-600 font-medium bg-white/80 px-4 py-2 rounded-full backdrop-blur">
+        💡 Кеңес: Презентацияны пернетақтамен басқаруға болады (← →)
+    </div>
+
+    <script>
+        // Деректер базасы (Слайдтар)
+        const slides = [
+            {
+                type: 'title',
+                title: 'Презентацияларға арналған ақпарат',
+                subtitle: 'Ақпаратты іздеу, жинау және сақтау',
+                image: 'layout-template', // icon name
+                content: 'Сәлем, жас дос! Бүгін біз презентация жасау үшін қызықты мәтіндер мен әдемі суреттерді қайдан және қалай табу керектігін үйренеміз.'
+            },
+            {
+                type: 'info',
+                title: 'Презентация неден тұрады?',
+                content: 'Презентация қызықты болу үшін бізге мыналар қажет:',
+                items: [
+                    { icon: 'type', color: 'text-blue-500', bg: 'bg-blue-100', title: 'Мәтін', text: 'Қысқа әрі түсінікті сөздер.' },
+                    { icon: 'image', color: 'text-purple-500', bg: 'bg-purple-100', title: 'Суреттер', text: 'Тақырыпты ашатын әдемі фотолар.' },
+                    { icon: 'music', color: 'text-pink-500', bg: 'bg-pink-100', title: 'Дыбыс', text: 'Музыка немесе дауыс сүйемелдеуі.' },
+                    { icon: 'video', color: 'text-red-500', bg: 'bg-red-100', title: 'Видео', text: 'Қозғалыстағы бейнелер.' }
+                ]
+            },
+            {
+                type: 'source',
+                title: 'Ақпаратты қайдан аламыз?',
+                content: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 p-6 rounded-2xl border-2 border-blue-200 text-center hover:scale-105 transition duration-300">
+                            <i data-lucide="globe" class="w-16 h-16 text-blue-600 mx-auto mb-4"></i>
+                            <h3 class="text-2xl font-bold text-blue-800 mb-2">Интернет</h3>
+                            <p class="text-gray-600">Ең үлкен ақпарат көзі. Google, Yandex сияқты іздеу жүйелері.</p>
+                        </div>
+                        <div class="bg-orange-50 p-6 rounded-2xl border-2 border-orange-200 text-center hover:scale-105 transition duration-300">
+                            <i data-lucide="book-open" class="w-16 h-16 text-orange-600 mx-auto mb-4"></i>
+                            <h3 class="text-2xl font-bold text-orange-800 mb-2">Кітаптар</h3>
+                            <p class="text-gray-600">Энциклопедиялар, оқулықтар және журналдар.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                type: 'process',
+                title: 'Интернеттен қалай іздейміз?',
+                steps: [
+                    { num: 1, text: 'Браузерді ашамыз (Google Chrome).' },
+                    { num: 2, text: 'Іздеу жолағына "Кілт сөзді" жазамыз.' },
+                    { num: 3, text: 'Мысалы: "Астана қаласының суреттері" немесе "Қазақстан табиғаты".' }
+                ],
+                tip: 'Есіңде сақта: Сұрақты нақты қойсаң, жауапты тез табасың!'
+            },
+            {
+                type: 'interactive',
+                title: 'Дұрыс кілт сөзді тап!',
+                question: 'Сен "Алма" туралы презентация жасағың келеді. Қай сөзді іздеу жүйесіне жазған дұрыс?',
+                options: [
+                    { text: 'Маған алма керек', correct: false },
+                    { text: 'Қызыл алма суреті', correct: true },
+                    { text: 'Барлық жемістер', correct: false }
+                ]
+            },
+            {
+                type: 'howto',
+                title: 'Суретті қалай сақтаймыз?',
+                content: 'Ұнаған суретті компьютерге жүктеу жолы:',
+                image: 'mouse-pointer',
+                steps: [
+                    'Суреттің үстіне тышқанның <b>ОҢ ЖАҚ</b> батырмасын бас.',
+                    'Шыққан тізімнен <b>"Суретті сақтау" (Сохранить картинку как...)</b> дегенді таңда.',
+                    'Өз бумаңды (папкаңды) көрсетіп, <b>"Сақтау" (Save)</b> батырмасын бас.'
+                ]
+            },
+            {
+                type: 'info_text',
+                title: 'Мәтінмен жұмыс',
+                html: `
+                    <div class="bg-yellow-50 p-8 rounded-3xl border-l-8 border-yellow-400">
+                        <h3 class="text-2xl font-bold text-yellow-800 mb-4">Сиқырлы пернелер</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <span class="bg-white px-4 py-2 rounded-lg font-mono font-bold text-gray-700 shadow border border-gray-200">Ctrl + C</span>
+                                <span class="text-xl text-gray-700">= Көшіру (Копировать)</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="bg-white px-4 py-2 rounded-lg font-mono font-bold text-gray-700 shadow border border-gray-200">Ctrl + V</span>
+                                <span class="text-xl text-gray-700">= Қою (Вставить)</span>
+                            </div>
+                        </div>
+                        <p class="mt-6 text-gray-600 italic">Бұл пернелер жұмысыңды тездетеді!</p>
+                    </div>
+                `
+            },
+            {
+                type: 'warning',
+                title: 'Авторлық құқық деген не?',
+                icon: 'copyright',
+                content: `
+                    <p class="text-xl text-gray-700 mb-4">Интернеттегі суреттер мен мәтіндердің өз иесі (авторы) болады.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                            <span class="text-red-600 font-bold block mb-2">❌ Болмайды:</span>
+                            Біреудің еңбегін "менікі" деп айтуға.
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-xl border border-green-200">
+                            <span class="text-green-600 font-bold block mb-2">✅ Болады:</span>
+                            Ақпаратты сабаққа қолдануға, бірақ қайдан алғаныңды айту керек.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                type: 'practice',
+                title: 'Практикалық тапсырма',
+                taskTitle: 'Тақырыбы: "Менің сүйікті жануарым"',
+                tasks: [
+                    'Жұмыс үстелінде (Рабочий стол) өз атыңмен <b>жаңа бума (папка)</b> аш.',
+                    'Интернеттен сүйікті жануарыңның <b>2 суретін</b> тауып, сол бумаға сақта.',
+                    'Жануар туралы <b>2 қызықты сөйлем</b> тауып, дәптерге жаз немесе Word-қа көшір.'
+                ],
+                hint: 'Суреттер анық әрі сапалы болуы керек!'
+            },
+            {
+                type: 'end',
+                title: 'Жарайсың!',
+                content: 'Сен бүгін презентацияға ақпарат жинауды үйрендің.',
+                homework: 'Үйге тапсырма: "Қазақстанның табиғаты" тақырыбына 3 сурет жинап келу.',
+                image: 'trophy'
+            }
+        ];
+
+        let currentSlide = 0;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSlide();
+            
+            // Пернетақта
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'ArrowLeft') prevSlide();
+            });
+        });
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                renderSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                renderSlide();
+            }
+        }
+
+        function checkAnswer(btn, isCorrect) {
+            // Reset styles for siblings
+            const parent = btn.parentElement;
+            const buttons = parent.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.classList.remove('bg-green-100', 'border-green-500', 'text-green-700', 'bg-red-100', 'border-red-500', 'text-red-700');
+                b.classList.add('bg-white', 'border-gray-200');
+            });
+
+            if (isCorrect) {
+                btn.classList.remove('bg-white', 'border-gray-200');
+                btn.classList.add('bg-green-100', 'border-green-500', 'text-green-700');
+                btn.innerHTML += ' <i data-lucide="check" class="inline w-5 h-5 ml-2"></i>';
+            } else {
+                btn.classList.remove('bg-white', 'border-gray-200');
+                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-700');
+                btn.innerHTML += ' <i data-lucide="x" class="inline w-5 h-5 ml-2"></i>';
+            }
+            lucide.createIcons();
+        }
+
+        function renderSlide() {
+            const slide = slides[currentSlide];
+            const contentDiv = document.getElementById('slide-content');
+            
+            // Прогресс бар
+            document.getElementById('progress-bar').style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+            
+            // Counter
+            document.getElementById('slide-counter').textContent = `${currentSlide + 1} / ${slides.length}`;
+            
+            // Buttons
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === slides.length - 1;
+
+            // Анимацияны қайта қосу
+            contentDiv.classList.remove('animate-fadeIn');
+            void contentDiv.offsetWidth; 
+            contentDiv.classList.add('animate-fadeIn');
+
+            let html = '';
+
+            // Слайд генерациясы
+            switch(slide.type) {
+                case 'title':
+                    html = `
+                        <div class="text-center space-y-6">
+                            <div class="bg-green-100 w-32 h-32 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                                <i data-lucide="${slide.image}" class="w-16 h-16 text-green-600"></i>
+                            </div>
+                            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 leading-tight">${slide.title}</h1>
+                            <h2 class="text-2xl text-green-600 font-bold">${slide.subtitle}</h2>
+                            <p class="text-xl text-gray-600 mt-6 max-w-2xl mx-auto leading-relaxed">${slide.content}</p>
+                        </div>
+                    `;
+                    break;
+
+                case 'info':
+                    const itemsHtml = slide.items.map(item => `
+                        <div class="info-card ${item.bg} p-4 rounded-xl text-center border-2 border-transparent hover:border-white hover:shadow-lg">
+                            <i data-lucide="${item.icon}" class="w-10 h-10 ${item.color} mx-auto mb-2"></i>
+                            <h3 class="font-bold text-gray-800 text-lg mb-1">${item.title}</h3>
+                            <p class="text-sm text-gray-600 leading-snug">${item.text}</p>
+                        </div>
+                    `).join('');
+                    
+                    html = `
+                        <div class="text-center w-full">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-8">${slide.title}</h2>
+                            <p class="text-xl text-gray-600 mb-8">${slide.content}</p>
+                            <div class="grid grid-cols-2 gap-4 md:gap-6">
+                                ${itemsHtml}
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'source':
+                case 'info_text':
+                    html = `
+                        <div class="w-full max-w-3xl mx-auto">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">${slide.title}</h2>
+                            ${slide.content || slide.html}
+                        </div>
+                    `;
+                    break;
+
+                case 'process':
+                    const stepsHtml = slide.steps.map(step => `
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                            <div class="bg-green-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                                ${step.num}
+                            </div>
+                            <p class="text-lg text-gray-700 font-medium pt-1">${step.text}</p>
+                        </div>
+                    `).join('');
+
+                    html = `
+                        <div class="w-full max-w-2xl mx-auto">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">${slide.title}</h2>
+                            <div class="space-y-4 mb-8">
+                                ${stepsHtml}
+                            </div>
+                            <div class="bg-yellow-100 p-4 rounded-lg flex items-center gap-3 text-yellow-800 font-semibold">
+                                <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                                ${slide.tip}
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'interactive':
+                    const optionsHtml = slide.options.map((opt, idx) => `
+                        <button onclick="checkAnswer(this, ${opt.correct})" class="w-full text-left p-4 rounded-xl border-2 border-gray-200 hover:border-blue-400 bg-white transition-all text-lg font-medium text-gray-700 flex justify-between items-center group">
+                            ${opt.text}
+                        </button>
+                    `).join('');
+
+                    html = `
+                        <div class="w-full max-w-2xl mx-auto">
+                            <div class="flex items-center gap-3 mb-6 justify-center">
+                                <i data-lucide="help-circle" class="w-10 h-10 text-purple-500"></i>
+                                <h2 class="text-3xl font-bold text-gray-800">${slide.title}</h2>
+                            </div>
+                            <p class="text-xl text-gray-700 mb-8 text-center bg-purple-50 p-4 rounded-xl">${slide.question}</p>
+                            <div class="space-y-3">
+                                ${optionsHtml}
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'howto':
+                    const listSteps = slide.steps.map(s => `<li class="mb-3">${s}</li>`).join('');
+                    html = `
+                        <div class="flex flex-col md:flex-row items-center gap-8">
+                            <div class="flex-1">
+                                <h2 class="text-3xl font-bold text-gray-800 mb-6">${slide.title}</h2>
+                                <p class="text-lg text-gray-600 mb-6">${slide.content}</p>
+                                <ol class="list-decimal list-inside text-lg text-gray-700 space-y-2 bg-gray-50 p-6 rounded-2xl">
+                                    ${listSteps}
+                                </ol>
+                            </div>
+                            <div class="w-48 h-48 bg-gray-200 rounded-full flex items-center justify-center flex-shrink-0 animate-bounce">
+                                <i data-lucide="${slide.image}" class="w-24 h-24 text-gray-400"></i>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'warning':
+                    html = `
+                        <div class="max-w-3xl mx-auto text-center">
+                            <div class="inline-block p-4 bg-red-100 rounded-full mb-6">
+                                <i data-lucide="${slide.icon}" class="w-12 h-12 text-red-600"></i>
+                            </div>
+                            <h2 class="text-3xl font-bold text-gray-800 mb-6">${slide.title}</h2>
+                            <div class="text-left">
+                                ${slide.content}
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'practice':
+                    const taskList = slide.tasks.map(t => `<li class="flex items-start gap-3"><i data-lucide="check-square" class="w-6 h-6 text-green-500 flex-shrink-0 mt-1"></i><span>${t}</span></li>`).join('');
+                    html = `
+                        <div class="w-full max-w-3xl mx-auto">
+                            <div class="flex items-center justify-center gap-3 mb-6">
+                                <i data-lucide="pen-tool" class="w-8 h-8 text-indigo-600"></i>
+                                <h2 class="text-3xl font-bold text-gray-800">${slide.title}</h2>
+                            </div>
+                            
+                            <div class="bg-white border-2 border-indigo-100 rounded-2xl p-8 shadow-sm">
+                                <h3 class="text-2xl font-bold text-indigo-800 mb-6 text-center border-b pb-4">${slide.taskTitle}</h3>
+                                <ul class="space-y-4 text-lg text-gray-700 mb-8">
+                                    ${taskList}
+                                </ul>
+                                <div class="bg-indigo-50 p-4 rounded-xl flex items-center gap-3 text-indigo-800">
+                                    <i data-lucide="alert-circle" class="w-6 h-6"></i>
+                                    <span class="font-bold">Мұғалім кеңесі:</span> ${slide.hint}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'end':
+                    html = `
+                        <div class="text-center space-y-8">
+                            <div class="inline-block relative">
+                                <div class="absolute inset-0 bg-yellow-200 blur-xl opacity-50 rounded-full"></div>
+                                <i data-lucide="${slide.image}" class="w-32 h-32 text-yellow-500 relative z-10 animate-pulse"></i>
+                            </div>
+                            <h1 class="text-5xl font-extrabold text-gray-800">${slide.title}</h1>
+                            <p class="text-2xl text-gray-600">${slide.content}</p>
+                            <div class="bg-green-100 p-6 rounded-2xl max-w-xl mx-auto mt-8 border-2 border-green-200">
+                                <h3 class="font-bold text-green-800 text-xl mb-2">🏠 ${slide.homework}</h3>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+
+            contentDiv.innerHTML = html;
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
